@@ -1,0 +1,67 @@
+# ABOUTME: Simplified pre-commit hooks for essential Python code quality checks
+# ABOUTME: Uses ruff for linting/formatting and basic file checks
+
+repos:
+  # Basic file checks - these are fast and catch common issues
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: [--unsafe]
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-merge-conflict
+      - id: debug-statements
+
+  # Ruff - Fast Python linter and formatter (replaces flake8, black, isort, and more)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.1.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+        types_or: [python, pyi]
+        files: ^backend/
+      - id: ruff-format
+        types_or: [python, pyi]
+        files: ^backend/
+
+  # Type checking for backend Python code
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.10.0
+    hooks:
+      - id: mypy
+        name: mypy (backend)
+        files: ^backend/src/
+        additional_dependencies: [types-requests]
+        args: [--pretty]
+
+  # Security scanning for Python (config at backend/.bandit.yml)
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.9
+    hooks:
+      - id: bandit
+        name: bandit (backend)
+        files: ^backend/src/
+        args: [-c, backend/.bandit.yml]
+
+  # Frontend formatting (uses project's Prettier config)
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v3.3.3
+    hooks:
+      - id: prettier
+        name: prettier (frontend)
+        files: ^frontend/.*\.(ts|tsx|js|jsx|json|css|md|html|yaml|yml)$
+
+ci:
+  autofix_commit_msg: |
+    [pre-commit.ci] auto fixes from pre-commit hooks
+
+    for more information, see https://pre-commit.ci
+  autofix_prs: true
+  autoupdate_branch: ''
+  autoupdate_commit_msg: '[pre-commit.ci] pre-commit autoupdate'
+  autoupdate_schedule: weekly
+  submodules: false

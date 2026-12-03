@@ -1,0 +1,21 @@
+Local models and runtime for offline use. No network is needed.
+
+llama.cpp b12466 (MIT): https://github.com/ggml-org/llama.cpp/releases/tag/b12466
+  vendor/llama.cpp/llama-b12466-bin-ubuntu-x64.tar.gz
+  vendor/llama.cpp/llama-b12466-bin-ubuntu-arm64.tar.gz
+  Each archive contains the llama.cpp LICENSE.
+
+Chat model: Qwen2.5-0.5B-Instruct, GGUF Q4_K_M (Apache-2.0, see LICENSE-qwen2.5)
+  https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF
+  models/qwen2.5-0.5b-instruct-q4_k_m.gguf
+  sha256 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db
+
+Embedding model: BAAI bge-small-en-v1.5, GGUF Q8_0 (MIT), 384 dimensions
+  https://huggingface.co/CompendiumLabs/bge-small-en-v1.5-gguf
+  models/bge-small-en-v1.5-q8_0.gguf
+  sha256 ec38e8da142596baa913124ae50550de284b6916bf59577ef2f0cb9660c2f514
+
+Start (example, after extracting the archive for this CPU):
+  llama-server -m models/qwen2.5-0.5b-instruct-q4_k_m.gguf --port 8081
+  llama-server -m models/bge-small-en-v1.5-q8_0.gguf --embedding --port 8082
+Both servers give OpenAI-compatible endpoints: /v1/chat/completions and /v1/embeddings.

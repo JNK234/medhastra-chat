@@ -1,0 +1,197 @@
+# Development and Planning Files
+.claude/
+.claude/**
+Notes/
+new_implement.md
+CLAUDE.md
+memory/
+scripts/
+templates/
+volumes/
+
+# Environment and Configuration
+.env
+.env.local
+.env.*.local
+*.env
+
+# MCP Configuration (development only)
+.mcp.json
+.mcp.json.*
+"mcp copy.json"
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Backend Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Backend Virtual Environment
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Backend Testing and Coverage
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Backend mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Frontend Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Frontend Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Frontend Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# Frontend nyc test coverage
+.nyc_output
+
+# Frontend Grunt intermediate storage
+.grunt
+
+# Frontend Bower dependency directory
+bower_components
+
+# Frontend node-waf configuration
+.lock-wscript
+
+# Frontend Compiled binary addons
+build/Release
+
+# Frontend Dependency directories
+jspm_packages/
+
+# Frontend TypeScript cache
+*.tsbuildinfo
+
+# Frontend Optional npm cache directory
+.npm
+
+# Frontend Optional eslint cache
+.eslintcache
+
+# Frontend Optional stylelint cache
+.stylelintcache
+
+# Frontend Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Frontend Optional REPL history
+.node_repl_history
+
+# Frontend Output of 'npm pack'
+*.tgz
+
+# Frontend Yarn Integrity file
+.yarn-integrity
+
+# Frontend dotenv environment variable files
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Frontend parcel-bundler cache
+.cache
+.parcel-cache
+
+# Frontend Next.js build output
+.next
+
+# Frontend Nuxt.js build / generate output
+.nuxt
+dist
+
+# Frontend Gatsby files
+.cache/
+public
+
+# Frontend Storybook build outputs
+.out
+.storybook-out
+storybook-static
+
+# Frontend Temporary folders
+tmp/
+temp/
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs
+*.log
+
+# Session files
+.claude/sessions/

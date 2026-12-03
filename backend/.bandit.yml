@@ -1,0 +1,108 @@
+# ABOUTME: Bandit security linter configuration for Python backend
+# ABOUTME: Defines security checks and exclusions for medical training application
+
+exclude_dirs:
+  - '/tests'
+  - '/.venv'
+  - '/venv'
+  - '/__pycache__'
+
+tests:
+  - B101  # Use of assert detected
+  - B102  # Test for use of exec
+  - B103  # Test for setting a bad file permission
+  - B104  # Test for binding to all interfaces
+  - B105  # Test for use of hard coded password strings
+  - B106  # Test for use of hard coded password function arguments
+  - B107  # Test for use of hard coded password argument defaults
+  - B108  # Test for insecure usage of tmp file/directory
+  - B110  # Test for a pass in the except block
+  - B112  # Test for a continue in the except block
+  - B201  # Test for use of flask app with debug=True
+  - B301  # Pickle usage might be insecure
+  - B302  # Insecure deserialization
+  - B303  # Use of insecure MD2, MD4, MD5, or SHA1 hash function
+  - B304  # Use of insecure cipher mode
+  - B305  # Use of insecure cipher
+  - B306  # Use of insecure and deprecated function
+  - B307  # Use of possibly insecure function - consider using safer ast.literal_eval
+  - B308  # Use of mark_safe() may expose cross-site scripting vulnerabilities
+  - B309  # Use of HTTPSConnection on an older version of Python
+  - B310  # Audit url open for permitted schemes
+  - B311  # Standard pseudo-random generators are not suitable for security/cryptographic purposes
+  - B312  # Telnet-related functions are being called
+  - B313  # Using xml to parse untrusted data is insecure
+  - B314  # Blacklisted function in xml.etree.ElementTree can be insecure
+  - B315  # Blacklisted function in xml.sax can be insecure
+  - B316  # Blacklisted function in xml.dom can be insecure
+  - B317  # Using xml.sax.make_parser and xml.sax.handler with XMLGenerator can be insecure
+  - B318  # Blacklisted function in defusedxml can be insecure
+  - B319  # Using xml.sax to parse untrusted XML data
+  - B320  # Using lxml.etree.parse to parse untrusted XML data
+  - B321  # Using lxml.etree.fromstring to parse untrusted XML data
+  - B322  # The input method in Python 2 will read from standard input, evaluate and run the resulting string as python source code
+  - B323  # Using unverified context with https transport
+  - B324  # Using new SSL context with insecure protocol
+  - B325  # Tempfile usage with insecure mktemp function
+  - B401  # Import of insecure and deprecated function
+  - B402  # Import of insecure FTP library
+  - B403  # Import of insecure pickle library
+  - B404  # Import of insecure subprocess library
+  - B405  # Import of xml libraries known to be vulnerable to XML attacks
+  - B406  # Import of insecure and deprecated function
+  - B407  # Import of insecure and deprecated function
+  - B408  # Import of insecure and deprecated function
+  - B409  # Import of insecure and deprecated function
+  - B410  # Import of insecure and deprecated function
+  - B411  # Import of insecure and deprecated function
+  - B412  # Import of insecure telnet library
+  - B413  # Import of insecure pyCrypto library
+  - B501  # Test for missing certificate validation
+  - B502  # Test for SSL with bad version
+  - B503  # Test for SSL with bad defaults
+  - B504  # Test for SSL with no version specified
+  - B505  # Test for weak cryptographic key
+  - B506  # Test for use of yaml load
+  - B507  # Test for missing host key validation
+  - B601  # Possible shell injection via Paramiko
+  - B602  # Test for use of popen with shell equals true
+  - B603  # Test for use of subprocess without shell equals true
+  - B604  # Test for any function with shell equals true
+  - B605  # Test for starting a process with a shell
+  - B606  # Test for starting a process with no shell
+  - B607  # Test for starting a process with a partial path
+  - B608  # Possible SQL injection vector through string-based query construction
+  - B609  # Use of wildcard imports may cause undefined names
+  - B610  # Potential SQL injection on extra function
+  - B611  # Potential SQL injection vector through string-based query construction
+  - B701  # Test for not auto escaping in jinja2
+  - B702  # Test for use of mako templates
+  - B703  # Test for use of django mark_safe
+
+skips:
+  - B101  # Use of assert detected - common in tests
+  - B603  # subprocess call - check for execution of untrusted input (acceptable for CLI tools)
+
+# Custom severity levels
+low_severity:
+  - B110  # try_except_pass
+  - B112  # try_except_continue
+
+medium_severity:
+  - B105  # hardcoded_password_string
+  - B106  # hardcoded_password_funcarg
+  - B107  # hardcoded_password_default
+
+high_severity:
+  - B301  # pickle
+  - B302  # marshal
+  - B303  # md5
+  - B304  # des
+  - B305  # cipher
+  - B306  # mktemp
+  - B307  # eval
+  - B501  # request_with_no_cert_validation
+  - B502  # ssl_with_bad_version
+  - B601  # paramiko_calls
+  - B602  # subprocess_popen_with_shell_equals_true
+  - B608  # hardcoded_sql_expressions

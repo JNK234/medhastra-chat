@@ -1,0 +1,47 @@
+# ABOUTME: Python dependencies for Medhastra medical training backend
+# ABOUTME: Core dependencies for FastAPI, AI agents, and Supabase integration
+
+# Web framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+
+# AI and ML
+langchain>=0.1.0
+langgraph>=0.0.40
+langchain-community>=0.0.20
+langchain-openai>=0.0.5
+
+# Database and storage
+supabase>=2.0.0
+asyncpg>=0.29.0
+psycopg2-binary>=2.9.0
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+
+# Validation and serialization
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Async and concurrency
+asyncio-mqtt>=0.13.0
+httpx>=0.25.0
+
+# Logging and monitoring
+structlog>=23.2.0
+prometheus-client>=0.19.0
+
+# Security
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+python-multipart>=0.0.6
+
+# Utilities
+python-dotenv>=1.0.0
+email-validator>=2.1.0
+slowapi>=0.1.9
+
+# Testing (optional)
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+faker>=20.1.0

@@ -1,0 +1,44 @@
+# ABOUTME: Additional test dependencies for comprehensive streaming test suite
+# ABOUTME: Supports SSE testing, async HTTP clients, and medical scenario testing
+
+# Core testing framework
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-mock>=3.11.0
+pytest-cov>=4.1.0
+
+# HTTP and SSE testing
+httpx>=0.24.0
+httpx-sse>=0.4.0
+
+# Medical data validation and testing
+pydantic[email]>=2.0.0
+faker>=18.0.0
+
+# Performance and load testing
+locust>=2.15.0
+aiohttp-sse>=1.1.0
+
+# Browser E2E testing (optional)
+playwright>=1.35.0
+pytest-playwright>=0.4.0
+
+# Test data management
+factory-boy>=3.3.0
+freezegun>=1.2.0
+
+# Database testing
+pytest-postgresql>=5.0.0
+alembic>=1.11.0
+
+# Async utilities
+asyncio-mqtt>=0.16.0
+aiofiles>=23.0.0
+
+# Monitoring and debugging
+pytest-xdist>=3.3.0
+pytest-benchmark>=4.0.0
+pytest-profiling>=1.7.0
+
+# Documentation testing
+pytest-doctest-modules>=3.1.0

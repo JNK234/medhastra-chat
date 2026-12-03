@@ -1,0 +1,37 @@
+# ABOUTME: Docker Compose configuration for Medhastra backend API service
+# ABOUTME: Extends main docker-compose.yml to add FastAPI backend container
+
+version: '3.8'
+
+services:
+  backend:
+    container_name: medhastra_backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_ANON_KEY=${ANON_KEY}
+      - SUPABASE_SERVICE_KEY=${SERVICE_ROLE_KEY}
+      - SUPABASE_JWT_SECRET=${JWT_SECRET}
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      - PYTHONPATH=/app
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/.env:/app/.env
+    depends_on:
+      db:
+        condition: service_healthy
+      auth:
+        condition: service_started
+      rest:
+        condition: service_started
+    networks:
+      - default
+
+networks:
+  default:
+    name: medhastra_network

@@ -1,0 +1,12 @@
+# ABOUTME: Dependencies for Medhastra Streamlit testing interface
+# ABOUTME: Includes Streamlit, HTTP clients, SSE support, and utilities
+
+streamlit>=1.29.0
+requests>=2.31.0
+sseclient-py>=1.8.0
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+httpx>=0.25.0
+asyncio>=3.4.3
+pandas>=2.1.0
+plotly>=5.18.0
